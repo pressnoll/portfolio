@@ -39,7 +39,7 @@ test('homepage and project stories render at desktop and mobile widths',async({p
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const width of [1440,768,390,320]){
   await page.setViewportSize({width,height:1000});await page.goto('/');await page.evaluate(()=>document.fonts.ready);
-  await expect(page.locator('.project')).toHaveCount(4);
+  await expect(page.locator('.project')).toHaveCount(5);
   await expect(page.locator('.notebook')).toHaveCount(3);
   await expect(page.getByText('Completed internship · January 2026')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -48,9 +48,13 @@ test('homepage and project stories render at desktop and mobile widths',async({p
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   if(width===1440||width===390)await page.screenshot({path:`test-results/home-${width}.png`,fullPage:true});
  }
- for(const id of ['jai','neurofocus','grainguard','jconvert','jenom']){
+ for(const id of ['jschool','jai','neurofocus','grainguard','jconvert','jenom']){
   await page.goto(`/case-study.html?project=${id}`);await expect(page.locator('h1')).toBeVisible();await expect(page.getByRole('heading',{name:id==='grainguard'?'From detection to decisions':'Current scope'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
+ await page.goto('/case-study.html?project=jschool');
+ await expect(page.getByRole('link',{name:'Open Jschool'})).toHaveAttribute('href','https://jschool.onrender.com/');
+ await expect(page.locator('.school-studio')).toBeVisible();
+ await page.screenshot({path:'test-results/jschool-mobile.png',fullPage:true});
  await page.goto('/case-study.html?project=unknown');await expect(page.getByRole('heading',{name:'Project not found.'})).toBeVisible();expect(errors).toEqual([]);
 });
 test('keyboard access, copy feedback and reduced motion',async({page,context})=>{

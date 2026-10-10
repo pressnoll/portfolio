@@ -1,6 +1,7 @@
 import { projects, artwork } from './projects.js';
 import './journey.css';
 import './grain.css';
+import './school.css';
 import './contact.js';
 // Initialize after the synchronous project and case-study markup is rendered.
 import('./motion.js');
