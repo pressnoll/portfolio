@@ -123,9 +123,11 @@ test("CV navigation opens preview and downloads the supplied PDF", async ({
   await expect(page).toHaveURL(/\/cv.html$/);
   await expect(page.getByRole("heading", { name: "My CV." })).toBeVisible();
   await expect(page.locator(".cv-preview")).toHaveAttribute(
-    "data",
-    "/Temple-Gideon-CV.pdf#view=FitH",
+    "src",
+    "/Temple-Gideon-CV.svg",
   );
+  await expect(page.locator("img.cv-preview")).toHaveJSProperty("complete", true);
+  await expect(page.locator("main object, main iframe, main embed, main [contenteditable]")).toHaveCount(0);
   const pdf = await page.request.get("/Temple-Gideon-CV.pdf");
   expect(pdf.ok()).toBe(true);
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
